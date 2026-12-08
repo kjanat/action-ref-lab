@@ -1,0 +1,30 @@
+name: lockfile-baseline
+run-name: ${{ inputs.attempt }}
+on:
+  workflow_dispatch:
+    inputs:
+      attempt:
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Install envctl through mise
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          curl -fsSL https://mise.run | sh
+          "$HOME/.local/bin/mise" --version
+          "$HOME/.local/bin/mise" install github:kjanat/envctl@0.9.1
+      - name: Runner environment (redacted by envctl)
+        run: '"$HOME/.local/bin/mise" exec github:kjanat/envctl@0.9.1 -- envctl env'
+      - id: probe
+        uses: kjanat/action-ref-fixtures@heads/shared
+      - name: Record observed marker
+        env:
+          MARKER: ${{ steps.probe.outputs.marker }}
+        run: printf 'COMMITISH_OBSERVED=%s\n' "$MARKER"
