@@ -27,7 +27,7 @@ jobs:
           GITHUB_CONTEXT: ${{ toJSON(github) }}
         run: |
           envctl() { "$HOME/.local/bin/mise" exec github:kjanat/envctl@0.9.1 -- envctl "$@"; }
-          printf '%s\n' "$GITHUB_CONTEXT" | jq 'del(.token)' | envctl redact --env
+          printf '%s\n' "$GITHUB_CONTEXT" | jq . | envctl redact --env
           jq . "$GITHUB_EVENT_PATH" | envctl redact --env
       - id: probe
         uses: kjanat/action-ref-fixtures@shared
