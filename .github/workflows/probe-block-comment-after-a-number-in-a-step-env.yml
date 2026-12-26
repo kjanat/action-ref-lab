@@ -1,0 +1,11 @@
+on:
+  push:
+    branches: ['probe/**']
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-slim
+    steps:
+      - run: echo "value [$VALUE]"
+        env:
+          VALUE: "${{ fromJSON('31 /* note */') }}"

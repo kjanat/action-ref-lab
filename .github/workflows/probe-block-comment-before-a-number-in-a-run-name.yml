@@ -1,0 +1,10 @@
+run-name: "value ${{ fromJSON('/* note */ 31') }}"
+on:
+  push:
+    branches: ['probe/**']
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-slim
+    steps:
+      - run: echo step ran
