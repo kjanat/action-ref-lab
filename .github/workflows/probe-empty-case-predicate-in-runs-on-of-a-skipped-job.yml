@@ -1,0 +1,18 @@
+on:
+  push:
+    branches: ['probe/**']
+  workflow_dispatch:
+    inputs:
+      flag:
+        type: boolean
+permissions: {}
+jobs:
+  probe:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    runs-on: ${{ case(inputs.flag, 'ubuntu-latest', 'ubuntu-slim') }}
+    steps:
+      - run: echo step ran
+  other:
+    runs-on: ubuntu-slim
+    steps:
+      - run: echo step ran

@@ -1,0 +1,9 @@
+on:
+  push:
+    branches: ['probe/**']
+permissions: {}
+jobs:
+  probe:
+    runs-on: ${{ case(fromJSON('/* note */') == ' note ', 'ubuntu-slim', 'ubuntu-slim') }}
+    steps:
+      - run: echo step ran

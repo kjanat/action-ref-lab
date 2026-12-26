@@ -1,0 +1,18 @@
+on:
+  push:
+    branches: ['probe/**']
+  workflow_dispatch:
+    inputs:
+      flag:
+        type: boolean
+permissions: {}
+jobs:
+  probe:
+    if: ${{ github.event_name == 'workflow_dispatch' }}
+    uses: ./.github/workflows/probe-called-with-a-text-input.yml
+    with:
+      text: ${{ case(inputs.flag, 'on', 'off') }}
+  other:
+    runs-on: ubuntu-slim
+    steps:
+      - run: echo step ran

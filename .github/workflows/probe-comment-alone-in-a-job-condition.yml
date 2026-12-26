@@ -1,0 +1,10 @@
+on:
+  push:
+    branches: ['probe/**']
+permissions: {}
+jobs:
+  probe:
+    if: ${{ fromJSON('/* note */') == ' note ' }}
+    runs-on: ubuntu-slim
+    steps:
+      - run: echo step ran

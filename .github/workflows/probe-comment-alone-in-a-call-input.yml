@@ -1,0 +1,9 @@
+on:
+  push:
+    branches: ['probe/**']
+permissions: {}
+jobs:
+  probe:
+    uses: ./.github/workflows/probe-called-with-a-text-input.yml
+    with:
+      text: ${{ fromJSON('/* note */') }}

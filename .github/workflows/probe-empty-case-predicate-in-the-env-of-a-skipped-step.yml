@@ -1,0 +1,16 @@
+on:
+  push:
+    branches: ['probe/**']
+  workflow_dispatch:
+    inputs:
+      flag:
+        type: boolean
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-slim
+    steps:
+      - run: echo "value [$VALUE]"
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        env:
+          VALUE: ${{ case(inputs.flag, 'on', 'off') }}
