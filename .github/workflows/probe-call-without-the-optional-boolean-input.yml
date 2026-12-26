@@ -1,0 +1,7 @@
+on:
+  push:
+    branches: ['probe/**']
+permissions: {}
+jobs:
+  probe:
+    uses: ./.github/workflows/probe-called-with-an-optional-boolean-input.yml

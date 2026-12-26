@@ -1,0 +1,13 @@
+on:
+  push:
+    branches: ['probe/**']
+  workflow_dispatch:
+    inputs:
+      flag:
+        type: boolean
+permissions: {}
+jobs:
+  probe:
+    runs-on: ${{ case(inputs.flag, 'ubuntu-latest', 'ubuntu-slim') }}
+    steps:
+      - run: echo step ran
